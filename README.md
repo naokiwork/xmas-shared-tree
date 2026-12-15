@@ -15,7 +15,7 @@
 
 - `src/worker.js` … Cloudflare Worker と Durable Object `TreeRoom`（SQLite）。全員が1つの部屋に WebSocket でつながる
   - WebSocket Hibernation API を使うので、だれも操作していないあいだは料金がほぼかからない
-  - 飾りの位置・種類・色をサーバー側でも確認し、連続設置は1人1秒・1分30個まで
+  - 飾りの位置・種類・色をサーバー側でも確認し、連続設置は1人0.7秒・1分30個まで
 - `public/` … 画面（SVG のツリー、Canvas の雪、Web Audio の効果音）
 - `tools/og.html` … リンクプレビュー画像 `public/og.png` の元
 

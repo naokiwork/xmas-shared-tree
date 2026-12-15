@@ -3,7 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 
 const KINDS = ['ball', 'star', 'bell', 'cane', 'snow', 'heart', 'gift'];
 const MAX_ORNAMENTS = 300; // これを超えたら古い飾りから外れていく
-const MIN_INTERVAL_MS = 900; // 1人あたりの連続設置の間隔
+const MIN_INTERVAL_MS = 700; // 画面側は1秒おき。通信のゆらぎで詰まっても弾かないよう少し短め // 1人あたりの連続設置の間隔
 const PER_MINUTE = 30;
 
 // ツリーの形（public/app.js と同じ。SVG の viewBox 0 0 1000 1100 上の座標）
