@@ -400,6 +400,24 @@
     if (actx.state === 'suspended') actx.resume();
     return actx;
   }
+
+  // スマホでは「指を離したとき」がはじめての操作として扱われるので、そこで音を使えるようにする（iOS Safari / Android Chrome）
+  {
+    const evs = ['pointerup', 'touchend', 'click', 'keydown'];
+    const unlockAudio = () => {
+      audio();
+      if (!actx) return;
+      try {
+        // 古い iOS は無音を一度鳴らすと音が出せるようになる
+        const s = actx.createBufferSource();
+        s.buffer = actx.createBuffer(1, 1, 22050);
+        s.connect(actx.destination);
+        s.start(0);
+      } catch { /* 鳴らせなくても続ける */ }
+      if (actx.state === 'running') evs.forEach((t) => removeEventListener(t, unlockAudio, true));
+    };
+    evs.forEach((t) => addEventListener(t, unlockAudio, { capture: true, passive: true }));
+  }
   function tone(freq, len = 0.3, type = 'sine', vol = 0.1, delay = 0) {
     if (muted || !actx) return;
     const t0 = actx.currentTime + delay;

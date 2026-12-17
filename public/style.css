@@ -98,3 +98,13 @@ h1 { margin: 0; font-size: 1.3rem; letter-spacing: .06em; text-shadow: 0 2px 14p
 @media (prefers-reduced-motion: reduce) {
   .light, .online.on .dot { animation: none; }
 }
+
+/* ---- スマホ・Safari 共通の調整 ---- */
+/* iOS の文字の自動拡大と、ダブルタップでの拡大を止める */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
+/* ボタンの長押しでコピーなどのメニューが出ないように */
+button, a, [role="button"] { -webkit-touch-callout: none; }
+/* 遊んでいる最中の長押しで、文字選択や拡大鏡が出ないように */
+body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.chip { min-height: 38px; padding: 8px 12px; }
+@media (max-width: 380px) { .color { width: 31px; height: 31px; } }
